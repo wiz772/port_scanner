@@ -1,4 +1,5 @@
 #include <string>
+#include "network.h"
 
 enum class PortState{
     OPEN,
