@@ -10,4 +10,6 @@ std::vector<PortResult> scan(
     const std::vector<int>& ports
 );
 
+std::string state_to_string(PortState state);
+
 #endif  

@@ -20,12 +20,13 @@ class Socket{
         ~Socket();
 
         SOCKET get_handle() const;
+
 };
 
 PortState get_port_state(
+    Socket& socket,
     const std::string& ip,
-    int port,
-    int timeout_ms
+    int port
 );
 
 bool is_ip_valid(const std::string& ip);

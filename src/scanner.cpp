@@ -1,12 +1,14 @@
 #include <vector>
 #include <string>
+#include <iostream>
 
 #include "network.h"
 
 std::vector<PortResult> scan(const std::string& ip, const std::vector<int>& ports){
     std::vector<PortResult> result {};
     for (const auto& port: ports){
-        PortState port_state = get_port_state(ip, port, 30);
+        Socket socket {};
+        PortState port_state = get_port_state(socket, ip, port);
         
         PortResult current_port_result {
             port,
@@ -19,11 +21,15 @@ std::vector<PortResult> scan(const std::string& ip, const std::vector<int>& port
     return result;
 }
 
-void handle_scan_results(std::vector<PortResult> results){
-
-
-    for ( const auto& [port, state] : results ){
-
+std::string state_to_string(PortState state){
+    switch (state) {
+        case PortState::OPEN:
+            return "OPEN";
+        case PortState::CLOSED:
+            return "CLOSED";
+        case PortState::FILTERED:
+            return "FILTERED";
+        default:
+            return "UNKNOWN";
     }
-
 }

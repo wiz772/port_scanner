@@ -34,15 +34,29 @@ std::string get_valid_ip() {
 }
 
 void handle_results(const std::vector<PortResult>& scan_results) {
+
+    for (const auto& result : scan_results) {
+        std::cout << "Port " << result.port << ": [" << state_to_string(result.state) << "]\n";
+    }
+}
+
+void run(const std::string& ip){
+    std::cout << "Starting scan...\n";
+
+    try {
+        Winsock winsock; 
+        const std::vector<PortResult> scan_results = scan(ip, most_common_ports);
+        handle_results(scan_results);
+    }
+    catch (const std::exception& e) {
+        std::cerr << "Exception: " << e.what() << '\n';
+    }
+
+    std::cout << "Scan completed.\n";
 }
 
 int main() {
     const std::string ip = get_valid_ip();
-
-    const std::vector<PortResult> scan_results =
-        scan(ip, most_common_ports);
-
-    handle_results(scan_results);
-
+    run(ip);
     return 0;
 }
