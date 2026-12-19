@@ -3,16 +3,11 @@
 
 #include "network.h"
 
-struct PortResult{
-    int port; 
-    PortState state;
-};
-
 std::vector<PortResult> scan(const std::string& ip, const std::vector<int>& ports){
     std::vector<PortResult> result {};
     for (const auto& port: ports){
         PortState port_state = get_port_state(ip, port, 30);
-
+        
         PortResult current_port_result {
             port,
             port_state
@@ -25,7 +20,6 @@ std::vector<PortResult> scan(const std::string& ip, const std::vector<int>& port
 }
 
 void handle_scan_results(std::vector<PortResult> results){
-
 
 
     for ( const auto& [port, state] : results ){

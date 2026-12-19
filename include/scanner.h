@@ -3,11 +3,11 @@
 
 #include <vector>
 #include <string>
-
-struct PortResult;
+#include "types.h"
 
 std::vector<PortResult> scan(
-    const std::string& ip, 
-    const std::vector<int>& ports);
+    const std::string& ip,
+    const std::vector<int>& ports
+);
 
-#endif
+#endif  
